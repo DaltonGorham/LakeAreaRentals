@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { HOURS, formatHour } from "./specs";
+import { HolidaySlot } from "../holiday";
 
 export default function Footer() {
   const navigate = useNavigate();
@@ -7,6 +8,8 @@ export default function Footer() {
 
   return (
     <footer className="relative mt-24 bg-forest-900 text-paper overflow-hidden">
+      <HolidaySlot name="footerBackdrop" />
+      <HolidaySlot name="footerTrim" />
       <div className="relative max-w-[1300px] mx-auto px-6 sm:px-10 pt-16 pb-12 grid gap-12 md:grid-cols-12 text-center md:text-left">
         {/* brand block */}
         <div className="md:col-span-5">
@@ -15,6 +18,7 @@ export default function Footer() {
             <br />
             <span className="text-rust-300">Rentals</span>
           </h3>
+          <HolidaySlot name="footerBrand" />
         </div>
 
         {/* links */}
