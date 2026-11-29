@@ -10,6 +10,7 @@ import {
 import { fetchCategoryImages } from "../lib/inventory";
 import { PLACEHOLDER_IMAGE, CONTACT } from "./specs";
 import VehiclePhoto from "./VehiclePhoto";
+import { HolidaySlot, holidayText } from "../holiday";
 
 const CAT_ICON_CLASS = "text-rust-500 text-2xl";
 
@@ -56,6 +57,7 @@ export default function LandingPage({ setCategory }) {
       {/* =================================================================== HERO */}
       <section className="paper-grain relative">
         <div className="relative max-w-[1300px] mx-auto px-5 sm:px-10 pt-14 pb-20 lg:pt-20 lg:pb-28 grid lg:grid-cols-12 gap-14 lg:gap-10 items-center">
+          <HolidaySlot name="heroBackdrop" />
           <div className="lg:col-span-7">
             <h1 className="reveal font-display text-[clamp(3.25rem,12vw,6.75rem)] leading-[0.92] tracking-tight uppercase text-forest-700">
               Lake Area
@@ -89,6 +91,7 @@ export default function LandingPage({ setCategory }) {
           {/* postcard */}
           <div className="lg:col-span-5 relative max-w-[560px] w-full mx-auto lg:mx-0 px-2 sm:px-0">
             <figure className="postcard-in relative rotate-[-2deg] bg-cream p-3 sm:p-4 rounded-[3px] shadow-card">
+              <HolidaySlot name="postcardBadge" />
               <img
                 src="/images/lake-sunset.jpg"
                 alt="Illustration of an RV, a car and a side-by-side parked by the lake at sunset"
@@ -131,6 +134,7 @@ export default function LandingPage({ setCategory }) {
                 }}
                 className="group relative text-left transition-transform hover:-translate-y-1"
               >
+                <HolidaySlot name="cardAccent" />
                 <div className="bg-cream rounded-md overflow-hidden shadow-card">
                   <VehiclePhoto
                     src={categoryImages[type] || PLACEHOLDER_IMAGE}
@@ -215,12 +219,15 @@ export default function LandingPage({ setCategory }) {
       <section className="relative">
         <div className="max-w-[1300px] mx-auto px-5 sm:px-10 pb-10">
           <div className="relative bg-rust-500 text-paper p-10 sm:p-14 rounded-md overflow-hidden">
+            <HolidaySlot name="ctaFrame" />
             <div className="relative grid lg:grid-cols-12 items-center gap-8">
               <div className="lg:col-span-8">
                 <h3 className="font-display text-4xl sm:text-6xl uppercase leading-[0.95]">
-                  Got somewhere to be?
+                  {holidayText("cta.title", "Got somewhere to be?")}
                   <br />
-                  <span className="italic font-editorial text-paper/95">Let's get you in a rig</span>
+                  <span className="italic font-editorial text-paper/95">
+                    {holidayText("cta.subtitle", "Let's get you in a rig")}
+                  </span>
                 </h3>
               </div>
               <div className="lg:col-span-4 flex flex-col gap-3">

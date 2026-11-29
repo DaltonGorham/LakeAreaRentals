@@ -1,0 +1,7 @@
+/* Shared by every holiday theme; only applies while one is active. */
+
+/* The main theme hard-codes the page background; follow the theme's paper token instead */
+[data-holiday],
+[data-holiday] body {
+  background: var(--color-paper);
+}

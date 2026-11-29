@@ -1,0 +1,109 @@
+/* ============================================================
+   Christmas — vintage 1950s Christmas card
+   Every rule is scoped to html[data-holiday="christmas"], so nothing
+   here applies unless this holiday is the active one.
+
+   The palette re-tints the main theme's tokens, so existing
+   components pick it up without class changes:
+     rust  -> faded cranberry  forest -> evergreen
+     ochre -> old gold         lake   -> sage aqua
+   ============================================================ */
+
+:root[data-holiday="christmas"] {
+  /* Aged card stock and faded two-color-press inks */
+  --color-paper: #efe1c1;
+  --color-paper-warm: #e7d4aa;
+  --color-paper-shade: #d4bd8f;
+  --color-cream: #f8f0dc;
+
+  --color-forest-50: #dfe5d6;
+  --color-forest-300: #5f8466;
+  --color-forest-500: #2f5a42;
+  --color-forest-700: #234532;
+  --color-forest-900: #152c20;
+
+  --color-rust-300: #d98a7e;
+  --color-rust-500: #a8363a;
+  --color-rust-700: #7a2428;
+  --color-rust-900: #4a1517;
+
+  --color-lake-300: #b0cbc2;
+  --color-lake-500: #6b968c;
+  --color-lake-700: #456f66;
+  --color-lake-900: #284540;
+
+  --color-ochre-300: #e6cf96;
+  --color-ochre-500: #c19a45;
+  --color-ochre-700: #8f6f27;
+  --color-ochre-900: #594514;
+
+  --color-sun: #d9b155;
+}
+
+/* Off-register letterpress: display headlines print with a faded cranberry plate offset */
+[data-holiday="christmas"] main h1.font-display,
+[data-holiday="christmas"] main h2.font-display {
+  text-shadow: 3px 3px 0 rgb(168 54 58 / 0.45);
+}
+
+/* Photos read as old color prints */
+[data-holiday="christmas"] main img {
+  filter: sepia(0.28) saturate(0.82) contrast(0.96);
+}
+
+/* Halftone dots over the hero postcard, like a printed card */
+[data-holiday="christmas"] .postcard-in::after {
+  content: "";
+  position: absolute;
+  inset: 0.75rem;
+  border-radius: 2px;
+  pointer-events: none;
+  background-image: radial-gradient(rgb(60 35 15 / 0.22) 0.8px, transparent 1.2px);
+  background-size: 4px 4px;
+  mix-blend-mode: multiply;
+}
+@media (min-width: 640px) {
+  [data-holiday="christmas"] .postcard-in::after {
+    inset: 1rem;
+  }
+}
+
+/* Foxed, browned edges on the paper sections */
+[data-holiday="christmas"] .paper-grain::before {
+  background-image:
+    radial-gradient(ellipse at center, transparent 55%, rgb(120 80 30 / 0.14) 100%),
+    radial-gradient(circle at 15% 25%, rgba(138, 90, 30, 0.1) 0, transparent 35%),
+    radial-gradient(circle at 85% 75%, rgba(120, 70, 30, 0.08) 0, transparent 40%);
+}
+
+/* ---- Decoration pieces (decor.jsx) ---- */
+
+/* Postage stamp with a scalloped (perforated) edge */
+[data-holiday="christmas"] .xmas-stamp {
+  background: radial-gradient(circle, transparent 3px, var(--color-cream) 3.5px) -5px -5px / 10px
+    10px round;
+}
+
+[data-holiday="christmas"] .xmas-hand {
+  font-family: "Caveat", cursive;
+}
+
+/* Candy-cane border laid over the landing page CTA box */
+[data-holiday="christmas"] .xmas-candy-frame {
+  border: 12px solid transparent;
+  border-image: repeating-linear-gradient(
+      -45deg,
+      var(--color-rust-700) 0 9px,
+      var(--color-cream) 9px 18px
+    )
+    12;
+}
+
+/* Still snow flecks behind the footer: two offset dot layers so it doesn't read as a grid */
+[data-holiday="christmas"] .xmas-snow {
+  background-image:
+    radial-gradient(circle, rgb(248 240 220 / 0.16) 1.2px, transparent 1.8px),
+    radial-gradient(circle, rgb(248 240 220 / 0.1) 0.8px, transparent 1.3px);
+  background-size: 46px 46px, 29px 29px;
+  background-position: 0 0, 13px 19px;
+}

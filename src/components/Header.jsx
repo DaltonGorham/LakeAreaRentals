@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { MenuIcon, CloseIcon } from "./Icons";
+import { HolidaySlot } from "../holiday";
 
 const NAV = [
   { to: "/", label: "Home" },
@@ -103,6 +104,7 @@ export default function Header() {
       </div>
 
       <div className="h-[3px] bg-forest-700" />
+      <HolidaySlot name="headerTrim" />
 
       {/* Mobile menu panel */}
       {menuOpen && (
