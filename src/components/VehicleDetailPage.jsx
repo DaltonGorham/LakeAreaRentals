@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { useParams, Link } from 'react-router-dom';
 import {
   PhoneIcon,
@@ -12,6 +13,42 @@ import { CATEGORY_META, getFeatures, getHighlights, getImages, sizedImage, CONTA
 import VehiclePhoto from './VehiclePhoto';
 import { fetchItem } from '../lib/inventory';
 import BookingForm from './BookingForm';
+
+// Lightbox sizes: the gallery already loaded the 800px version, so it shows instantly
+// while the sharper 1600px version loads in the background, then swaps in.
+const LIGHTBOX_LOW = 800;
+const LIGHTBOX_HIGH = 1600;
+
+function preload(src) {
+  const img = new Image();
+  img.src = sizedImage(src, LIGHTBOX_HIGH);
+  return img;
+}
+
+function LightboxImage({ src, alt }) {
+  const [sharpSrc, setSharpSrc] = useState(null);
+  const sharp = sharpSrc === src;
+
+  useEffect(() => {
+    let active = true;
+    preload(src)
+      .decode()
+      .then(() => active && setSharpSrc(src))
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [src]);
+
+  return (
+    <img
+      src={sizedImage(src, sharp ? LIGHTBOX_HIGH : LIGHTBOX_LOW)}
+      alt={alt}
+      decoding="async"
+      className="block w-auto h-auto max-w-[calc(95vw-1.5rem)] max-h-[80vh] object-contain"
+    />
+  );
+}
 
 function ContactCard({ label }) {
   return (
@@ -76,6 +113,8 @@ export default function VehicleDetailPage() {
   const images = item ? getImages(item) : [];
   const total = images.length;
   const multiple = total > 1;
+  const nextSrc = multiple ? images[(index + 1) % total] : null;
+  const prevSrc = multiple ? images[(index - 1 + total) % total] : null;
 
   const next = useCallback(() => setIndex((i) => (i + 1) % total), [total]);
   const prev = useCallback(() => setIndex((i) => (i - 1 + total) % total), [total]);
@@ -104,6 +143,13 @@ export default function VehicleDetailPage() {
       document.body.style.overflow = prevOverflow;
     };
   }, [lightbox, multiple, next, prev]);
+
+  // Warm up the neighbours so flipping through doesn't wait on each photo.
+  useEffect(() => {
+    if (!lightbox) return;
+    if (nextSrc) preload(nextSrc);
+    if (prevSrc) preload(prevSrc);
+  }, [lightbox, nextSrc, prevSrc]);
 
   if (loading) {
     return (
@@ -266,7 +312,9 @@ export default function VehicleDetailPage() {
       </div>
 
       {/* ============================================================ LIGHTBOX */}
-      {lightbox && (
+      {/* Portaled to <body>: <main> is .paper-grain (isolation: isolate), which
+          would otherwise trap the overlay beneath the z-30 site header. */}
+      {lightbox && createPortal(
         <div
           onClick={() => setLightbox(false)}
           role="dialog"
@@ -286,10 +334,9 @@ export default function VehicleDetailPage() {
             onClick={(e) => e.stopPropagation()}
             className="relative max-w-[min(1100px,95vw)] max-h-[88vh] bg-cream p-3 rounded-md shadow-card"
           >
-            <img
-              src={sizedImage(images[index], 2000)}
+            <LightboxImage
+              src={images[index]}
               alt={`${item.name} — image ${index + 1} of ${total}`}
-              className="block max-w-full max-h-[80vh] object-contain"
             />
             {multiple && (
               <>
@@ -315,7 +362,8 @@ export default function VehicleDetailPage() {
               </>
             )}
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </main>
   );

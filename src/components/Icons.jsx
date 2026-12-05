@@ -25,10 +25,11 @@ import {
 } from 'react-icons/lu';
 import { TbEngine } from 'react-icons/tb';
 import { GiJeep } from 'react-icons/gi';
-import { FaTrailer, FaTruckRampBox } from 'react-icons/fa6';
+import { FaTrailer, FaTruckRampBox, FaTruckPickup } from 'react-icons/fa6';
 
 export {
   LuCar as CarIcon,
+  FaTruckPickup as TruckIcon,
   GiJeep as SxsIcon,
   LuCaravan as RvIcon,
   FaTrailer as TrailerIcon,

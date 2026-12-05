@@ -10,7 +10,7 @@ const BENEFITS = [
   {
     icon: <CarIcon className={BENEFIT_ICON_CLASS} />,
     title: "Practical rentals, real local needs",
-    copy: "Cars, RVs, side-by-sides, and trailers picked for lake weekends, family travel, errands, and hauling.",
+    copy: "Vehicles, RVs, side-by-sides, and trailers picked for lake weekends, family travel, errands, and hauling.",
   },
   {
     icon: <PhoneIcon className={BENEFIT_ICON_CLASS} />,
@@ -49,7 +49,7 @@ export default function AboutPage() {
   const steps = [
     {
       title: "Find the right rental",
-      copy: "Browse the inventory and pick the car, RV, side-by-side, or trailer that fits your plans.",
+      copy: "Browse the inventory and pick the vehicle, RV, side-by-side, or trailer that fits your plans.",
       image: categoryImages.car || PLACEHOLDER_IMAGE,
       tag: "step one",
     },
