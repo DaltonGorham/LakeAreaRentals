@@ -1,7 +1,7 @@
 import { supabase } from './supabase';
 
-// Display order across categories: cars, then SXS, then RVs, then trailers.
-const TYPE_ORDER = { car: 0, sxs: 1, rv: 2, trailer: 3 };
+// Display order across categories: cars, trucks, SXS, RVs, then trailers.
+const TYPE_ORDER = { car: 0, truck: 1, sxs: 2, rv: 3, trailer: 4 };
 
 // Rows come back in their natural shape:
 //   { id, type, name, category, images, features, specs, created_at, updated_at }
@@ -29,7 +29,7 @@ export function vehicleHref(type, id) {
   return `/inventory/${type}/${id}`;
 }
 
-// Returns a representative image URL per type, e.g. { car, sxs, rv, trailer }.
+// Returns a representative image URL per type, e.g. { car, truck, sxs, rv, trailer }.
 // Used by marketing pages (landing/about) that need one image per category
 // without hardcoding paths. Types with no usable image are simply omitted.
 export async function fetchCategoryImages() {

@@ -60,7 +60,7 @@ export default function Header() {
               Lake Area Rentals
             </span>
             <span className="hidden sm:block font-body text-ink-soft text-xs sm:text-sm tracking-wide mt-1 truncate">
-              Cars · RVs · SXS · Trailers
+              Vehicles · RVs · SXS · Trailers
             </span>
           </span>
         </Link>

@@ -7,6 +7,7 @@ import { fetchAllItems } from '../lib/inventory';
 const CATEGORIES = [
   { key: 'all', label: 'All' },
   { key: 'car', label: 'Cars' },
+  { key: 'truck', label: 'Trucks' },
   { key: 'sxs', label: 'SXS' },
   { key: 'rv', label: 'RVs' },
   { key: 'trailer', label: 'Trailers' },
@@ -56,8 +57,8 @@ export default function InventoryPage({ category, setCategory }) {
         {/* filter strip */}
         <div className="relative">
           <div className="max-w-[1300px] mx-auto px-5 sm:px-10">
-            <div className="bg-cream border-2 border-ink/15 rounded-md px-5 py-4 sm:px-6 sm:py-5 flex flex-wrap items-center gap-3">
-              <span className="font-display text-[0.65rem] uppercase tracking-[0.3em] text-ink-soft mr-1 sm:mr-2 shrink-0">
+            <div className="bg-cream border-2 border-ink/15 rounded-md p-3 sm:px-6 sm:py-5 flex flex-wrap items-center gap-3">
+              <span className="hidden sm:inline font-display text-[0.65rem] uppercase tracking-[0.3em] text-ink-soft mr-2 shrink-0">
                 Filter
               </span>
               <FilterChips categories={chips} selected={selected} onSelect={setCategory} />

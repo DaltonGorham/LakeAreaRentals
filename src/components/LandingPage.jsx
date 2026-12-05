@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   CarIcon,
+  TruckIcon,
   RvIcon,
   SxsIcon,
   TrailerIcon,
@@ -20,6 +21,12 @@ const CATEGORIES = [
     type: "car",
     tag: "errands & weekend escapes",
     icon: <CarIcon className={CAT_ICON_CLASS} />,
+  },
+  {
+    label: "Trucks",
+    type: "truck",
+    tag: "tow it, haul it",
+    icon: <TruckIcon className={CAT_ICON_CLASS} />,
   },
   {
     label: "RVs",
@@ -65,7 +72,7 @@ export default function LandingPage({ setCategory }) {
             </h1>
 
             <p className="reveal mt-7 max-w-xl font-editorial italic text-xl sm:text-2xl leading-snug text-ink-soft">
-              Cars, RVs, side-by-sides, and trailers
+              Vehicles, RVs, side-by-sides, and trailers
             </p>
 
             <div className="reveal mt-9 flex flex-wrap items-center gap-3">
@@ -124,7 +131,7 @@ export default function LandingPage({ setCategory }) {
             </button>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
             {CATEGORIES.map(({ label, type, tag, icon }) => (
               <button
                 key={label}

@@ -3,6 +3,7 @@
 // read from here so they never drift apart.
 import {
   CarIcon,
+  TruckIcon,
   SxsIcon,
   RvIcon,
   TrailerIcon,
@@ -18,6 +19,7 @@ import {
 
 export const CATEGORY_META = {
   car: { label: 'Car', plural: 'Cars', Icon: CarIcon, accent: '--cat-car', accentSoft: '--cat-car-soft' },
+  truck: { label: 'Truck', plural: 'Trucks', Icon: TruckIcon, accent: '--cat-truck', accentSoft: '--cat-truck-soft' },
   sxs: { label: 'Side-by-Side', plural: 'SXS', Icon: SxsIcon, accent: '--cat-sxs', accentSoft: '--cat-sxs-soft' },
   rv: { label: 'RV', plural: 'RVs', Icon: RvIcon, accent: '--cat-rv', accentSoft: '--cat-rv-soft' },
   trailer: { label: 'Trailer', plural: 'Trailers', Icon: TrailerIcon, accent: '--cat-trailer', accentSoft: '--cat-trailer-soft' },
@@ -36,6 +38,11 @@ const mpg = (specs) => {
 // Short highlight line for cards — { Icon, text }. Reads from item.specs.
 const HIGHLIGHT_BUILDERS = {
   car: ({ specs }) => [
+    { Icon: SeatIcon, text: `${specs.seats} seats` },
+    { Icon: FuelIcon, text: specs.fuel_type },
+    mpg(specs) && { Icon: GaugeIcon, text: `${mpg(specs)} mpg` },
+  ],
+  truck: ({ specs }) => [
     { Icon: SeatIcon, text: `${specs.seats} seats` },
     { Icon: FuelIcon, text: specs.fuel_type },
     mpg(specs) && { Icon: GaugeIcon, text: `${mpg(specs)} mpg` },

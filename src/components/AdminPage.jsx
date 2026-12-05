@@ -27,17 +27,19 @@ import {
 
 const TYPES = [
   { value: 'car', label: 'Car' },
+  { value: 'truck', label: 'Truck' },
   { value: 'sxs', label: 'SXS' },
   { value: 'rv', label: 'RV' },
   { value: 'trailer', label: 'Trailer' },
 ];
 
-const TYPE_LABEL = { car: 'Car', sxs: 'SXS', rv: 'RV', trailer: 'Trailer' };
+const TYPE_LABEL = { car: 'Car', truck: 'Truck', sxs: 'SXS', rv: 'RV', trailer: 'Trailer' };
 
-const DEFAULT_CATEGORY = { car: 'Cars', sxs: 'SXS', rv: 'Motor Home', trailer: 'trailers' };
+const DEFAULT_CATEGORY = { car: 'Cars', truck: 'Trucks', sxs: 'SXS', rv: 'Motor Home', trailer: 'trailers' };
 
 const TYPE_BADGE = {
   car: 'bg-lake-500/15 text-lake-700 border-lake-500/40',
+  truck: 'bg-ink/10 text-ink border-ink/30',
   sxs: 'bg-ochre-500/15 text-ochre-700 border-ochre-500/40',
   rv: 'bg-forest-500/15 text-forest-700 border-forest-500/40',
   trailer: 'bg-rust-500/15 text-rust-700 border-rust-500/40',
@@ -46,6 +48,13 @@ const TYPE_BADGE = {
 // Category-specific fields stored in the `specs` JSONB column.
 const SPEC_FIELDS = {
   car: [
+    { key: 'fuel_type', label: 'Fuel type', type: 'text' },
+    { key: 'seats', label: 'Seats', type: 'number' },
+    { key: 'mpg_city', label: 'MPG city', type: 'number' },
+    { key: 'mpg_highway', label: 'MPG highway', type: 'number' },
+    { key: 'mpg_est', label: 'MPG (estimate)', type: 'number' },
+  ],
+  truck: [
     { key: 'fuel_type', label: 'Fuel type', type: 'text' },
     { key: 'seats', label: 'Seats', type: 'number' },
     { key: 'mpg_city', label: 'MPG city', type: 'number' },
