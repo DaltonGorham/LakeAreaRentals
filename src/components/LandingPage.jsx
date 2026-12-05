@@ -72,7 +72,7 @@ export default function LandingPage({ setCategory }) {
             </h1>
 
             <p className="reveal mt-7 max-w-xl font-editorial italic text-xl sm:text-2xl leading-snug text-ink-soft">
-              Vehicles, RVs, side-by-sides, and trailers
+              Vehicles, RVs, Side-by-Sides, and Trailers
             </p>
 
             <div className="reveal mt-9 flex flex-wrap items-center gap-3">
