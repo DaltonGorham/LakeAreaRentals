@@ -1,0 +1,145 @@
+/* ============================================================
+   New Year's — vintage New Year's Eve party, fireworks over the lake
+   Every rule is scoped to html[data-holiday="newyears"], so nothing
+   here applies unless this holiday is the active one.
+
+   The palette re-tints the main theme's tokens, so existing
+   components pick it up without class changes:
+     rust  -> raspberry        forest -> midnight blue
+     ochre -> champagne gold   lake   -> party teal
+   ============================================================ */
+
+:root[data-holiday="newyears"] {
+  /* Champagne card stock */
+  --color-paper: #f3e8cf;
+  --color-paper-warm: #ebdcb8;
+  --color-paper-shade: #d9c698;
+  --color-cream: #fcf6e6;
+
+  --color-forest-50: #dfe3ee;
+  --color-forest-300: #7385b5;
+  --color-forest-500: #34467d;
+  --color-forest-700: #202d57;
+  --color-forest-900: #111936;
+
+  --color-rust-300: #ee8fa6;
+  --color-rust-500: #ad2f55;
+  --color-rust-700: #7d1d3b;
+  --color-rust-900: #4c0f23;
+
+  --color-lake-300: #9fd3cf;
+  --color-lake-500: #3f9691;
+  --color-lake-700: #296b68;
+  --color-lake-900: #173f40;
+
+  --color-ochre-300: #f3d78c;
+  --color-ochre-500: #d5a63c;
+  --color-ochre-700: #946d1c;
+  --color-ochre-900: #5b420f;
+
+  --color-sun: #f4c64f;
+
+  /* Theme-only: the night sky, unaffected by the hero's token swap below */
+  --nye-midnight: #111936;
+}
+
+/* The landing hero goes to midnight: dark sky, light text. Swapping the tokens
+   here flips the hero's text and buttons without touching the component. */
+[data-holiday="newyears"] section:has(.nye-hero-sky) {
+  --color-paper: var(--nye-midnight);
+  --color-ink: #fcf6e6;
+  --color-ink-soft: #dcd9e4;
+  --color-forest-700: #f3d78c;
+  --color-rust-700: #f4c64f;
+  background: linear-gradient(#0d1430, #1c2854 65%, #46406f);
+}
+/* The paper texture would wash out the sky and sit over the fireworks */
+[data-holiday="newyears"] section:has(.nye-hero-sky)::before,
+[data-holiday="newyears"] section:has(.nye-hero-sky)::after {
+  content: none;
+}
+
+/* Off-register letterpress: display headlines print with a raspberry plate offset */
+[data-holiday="newyears"] main h1.font-display,
+[data-holiday="newyears"] main h2.font-display {
+  text-shadow: 3px 3px 0 rgb(173 47 85 / 0.4);
+}
+
+/* ---- Decoration pieces (decor.jsx) ---- */
+
+[data-holiday="newyears"] .nye-hand {
+  font-family: "Caveat", cursive;
+}
+
+/* One firework: a rocket climbs, then the shell bursts, droops and fades.
+   Both run on the same clock, so --nye-delay keeps them in step. */
+@keyframes nye-rocket {
+  0% { opacity: 0; transform: translateY(11rem); }
+  4% { opacity: 1; }
+  15% { opacity: 1; transform: none; }
+  17%, 100% { opacity: 0; transform: none; }
+}
+@keyframes nye-burst {
+  0%, 15% { opacity: 0; transform: scale(0.04); }
+  16% {
+    opacity: 1;
+    transform: scale(0.08);
+    animation-timing-function: cubic-bezier(0.12, 0.8, 0.3, 1);
+  }
+  42% { opacity: 0.95; transform: scale(1); animation-timing-function: ease-in; }
+  68%, 100% { opacity: 0; transform: translateY(9%) scale(1.06); }
+}
+[data-holiday="newyears"] .nye-rocket {
+  background: linear-gradient(var(--color-ochre-300), transparent);
+  animation: nye-rocket 6s var(--nye-delay) ease-out infinite both;
+}
+[data-holiday="newyears"] .nye-burst {
+  animation: nye-burst 6s var(--nye-delay) linear infinite both;
+}
+
+/* Party hats: each category card gets its own color */
+[data-holiday="newyears"] .nye-hat {
+  --hat: var(--color-rust-500);
+  --hat-stripe: var(--color-ochre-300);
+}
+[data-holiday="newyears"] button:nth-child(3n + 2) > .nye-hat {
+  --hat: var(--color-lake-500);
+  --hat-stripe: var(--color-cream);
+}
+[data-holiday="newyears"] button:nth-child(3n) > .nye-hat {
+  --hat: var(--color-ochre-500);
+  --hat-stripe: var(--color-rust-500);
+}
+
+/* Theater-marquee bulbs around the landing page CTA box; the mask cuts out the middle */
+@keyframes nye-twinkle {
+  50% { opacity: 0.35; }
+}
+[data-holiday="newyears"] .nye-marquee {
+  padding: 18px;
+  background: var(--nye-midnight);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+[data-holiday="newyears"] .nye-marquee::before,
+[data-holiday="newyears"] .nye-marquee::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, var(--color-cream) 2px, var(--color-sun) 2.5px 4px, transparent 5px)
+    0 0 / 18px 18px round;
+}
+/* A second set of bulbs glows on top and blinks slowly */
+[data-holiday="newyears"] .nye-marquee::after {
+  background-image: radial-gradient(circle, rgb(244 198 79 / 0.6), transparent 9px);
+  animation: nye-twinkle 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-holiday="newyears"] .nye-burst,
+  [data-holiday="newyears"] .nye-marquee::after {
+    animation: none;
+  }
+  [data-holiday="newyears"] .nye-rocket {
+    display: none;
+  }
+}

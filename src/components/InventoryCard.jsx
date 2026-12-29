@@ -1,5 +1,6 @@
 import { CATEGORY_META, getHighlights, getImages } from './specs';
 import { vehicleHref } from '../lib/inventory';
+import { withHolidayPreview } from '../holiday';
 import VehiclePhoto from './VehiclePhoto';
 
 export default function InventoryCard({ item, type }) {
@@ -10,7 +11,7 @@ export default function InventoryCard({ item, type }) {
 
   return (
     <a
-      href={vehicleHref(type, item.id)}
+      href={withHolidayPreview(vehicleHref(type, item.id))}
       target="_blank"
       rel="noopener noreferrer"
       className="group relative block h-full transition-transform duration-300 hover:-translate-y-1"

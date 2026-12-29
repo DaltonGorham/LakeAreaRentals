@@ -4,7 +4,8 @@
  * Build setting: VITE_HOLIDAY=<id> (e.g. "christmas") turns that theme on.
  *   Unset, empty, "off" or an unknown id means no holiday theme.
  * Preview: add ?holiday=<id> or ?holiday=off to any URL. The choice sticks
- *   for the browser tab until it is closed.
+ *   for the browser tab until it is closed. Links that open a new tab need
+ *   withHolidayPreview() to carry it over.
  */
 import { HOLIDAYS } from "./registry";
 
@@ -31,3 +32,13 @@ export const ACTIVE_HOLIDAY =
   typeof selectedId === "string" && Object.hasOwn(HOLIDAYS, selectedId)
     ? HOLIDAYS[selectedId]
     : null;
+
+/**
+ * Adds the current preview, if any, to an internal link that opens in a new
+ * tab, since a new tab starts with empty sessionStorage. Returns `href`
+ * unchanged for regular visitors.
+ */
+export function withHolidayPreview(href) {
+  if (preview === null) return href;
+  return `${href}${href.includes("?") ? "&" : "?"}holiday=${encodeURIComponent(preview)}`;
+}

@@ -11,7 +11,7 @@ Seasonal themes layered over the main site. They are kept completely apart from
 | Local | Same variable in `.env`, then restart `npm run dev`. |
 | Preview | Add `?holiday=<id>` or `?holiday=off` to any URL. It lasts until the tab is closed. |
 
-Available ids: whatever is listed in `registry.js` (currently `christmas`).
+Available ids: whatever is listed in `registry.js` (currently `christmas` and `newyears`).
 
 ## How it works
 
@@ -19,6 +19,7 @@ Available ids: whatever is listed in `registry.js` (currently `christmas`).
 - `applyHoliday()` (called in `main.jsx`) sets `<html data-holiday="<id>">`.
 - Each theme's CSS is scoped to `[data-holiday="<id>"]`, so it only applies while that theme is active.
 - Components expose named `<HolidaySlot name="..." />` spots. The active theme fills the slots it wants, and every other slot renders nothing.
+- Internal links that open a new tab wrap their URL in `withHolidayPreview(href)`, so a `?holiday=` preview carries over.
 - Swappable copy uses `holidayText("key", "Regular text")`.
 
 ### Slots
