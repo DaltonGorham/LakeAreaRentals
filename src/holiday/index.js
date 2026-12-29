@@ -1,7 +1,7 @@
 import "./base.css";
 import { ACTIVE_HOLIDAY } from "./config";
 
-export { ACTIVE_HOLIDAY } from "./config";
+export { ACTIVE_HOLIDAY, withHolidayPreview } from "./config";
 export { HolidaySlot } from "./HolidaySlot";
 
 /** Marks <html data-holiday="<id>"> so the active theme's scoped CSS applies. */
